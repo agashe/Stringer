@@ -1,0 +1,28 @@
+{
+    "name": "agashe/stringer",
+    "type": "library",
+    "description": "Easy generate powerful passwords for your applications",
+    "keywords": ["password","generators","security"],
+    "license": "MIT",
+    "support": {
+        "source": "https://github.com/agashe/Stringer"
+    },
+    "authors": [
+        {
+            "name": "Mohamed Yousef",
+            "email": "mohamed.yousef@sigmaphp.com"
+        }
+    ],
+    "require": {
+        "php": ">=8.0"
+    },
+    "require-dev": {
+        "agashe/var-dumper": "^0.1.5",
+        "phpunit/phpunit": "^9 || ^11 || ^13"
+    },
+    "autoload": {
+        "psr-4": {
+            "Stringer\\": "src/"
+        }
+    }
+}
