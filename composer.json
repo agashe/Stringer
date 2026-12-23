@@ -1,9 +1,14 @@
 {
     "name": "agashe/stringer",
     "type": "library",
-    "description": "Easy generate powerful passwords for your applications",
-    "keywords": ["password","generators","security"],
+    "description": "A PHP string manipulation library",
     "license": "MIT",
+    "keywords": [
+        "php",
+        "string-manipulation",
+        "string-utils",
+        "text-formatting"
+    ],
     "support": {
         "source": "https://github.com/agashe/Stringer"
     },
@@ -17,7 +22,7 @@
         "php": ">=8.0"
     },
     "require-dev": {
-        "agashe/var-dumper": "^0.1.5",
+        "agashe/var-dumper": "^0.1",
         "phpunit/phpunit": "^9 || ^11 || ^13"
     },
     "autoload": {
