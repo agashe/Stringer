@@ -180,20 +180,51 @@ class Stringer implements StringerInterface
      */
     public function singularize($text)
     {
-        // rules
+        if ($this->uncountable($text)) {
+            return $text;
+        }
+
+        $irregular = $this->irregular($text, true);
+
+        if ($irregular !== false) {
+            return $irregular;
+        }
+
         $rules = [
-            "/(.+)s/i" => "$1"
+            "/(quiz)zes$/i"               => "$1",
+            "/(matr)ices$/i"              => "$1ix",
+            "/(vert|ind)ices$/i"          => "$1ex",
+            "/^(ox)en$/i"                 => "$1",
+            "/(alias|status)es$/i"        => "$1",
+            "/(octop|vir)i$/i"            => "$1us",
+            "/(cris|ax|test)es$/i"        => "$1is",
+            "/(shoe)s$/i"                 => "$1",
+            "/(o)es$/i"                   => "$1",
+            "/(bus)es$/i"                 => "$1",
+            "/([m|l])ice$/i"              => "$1ouse",
+            "/(x|ch|ss|sh)es$/i"          => "$1",
+            "/(m)ovies$/i"                => "$1ovie",
+            "/(s)eries$/i"                => "$1eries",
+            "/([^aeiouy]|qu)ies$/i"       => "$1y",
+            "/([lr])ves$/i"               => "$1f",
+            "/(tive)s$/i"                 => "$1",
+            "/(hive)s$/i"                 => "$1",
+            "/([^f])ves$/i"               => "$1fe",
+            "/(shea|lea|loa|thie)ves$/i"  => "$1f",
+            "/([ti])a$/i"                 => "$1um",
+            "/(n)ews$/i"                  => "$1ews",
+            "/s$/i"                       => "",
         ];
 
-        $singular = '';
-
         foreach ($rules as $case => $rule) {
-            if (preg_match($case, $text) !== false) {
-                $singular = preg_replace($case, $rule, $text);
+            preg_match($case, $text, $matches);
+
+            if (preg_match($case, $text)) {
+                return preg_replace($case, $rule, $text);
             }
         }
 
-        return $singular;
+        return $text;
     }
 
     /**
@@ -204,21 +235,213 @@ class Stringer implements StringerInterface
      */
     public function pluralize($text)
     {
-        // rules
+        if ($this->uncountable($text)) {
+            return $text;
+        }
+
+        $irregular = $this->irregular($text);
+
+        if ($irregular !== false) {
+            return $irregular;
+        }
+
         $rules = [
-            "/^.+(?:ss|s|sh|ch|x)$/i" => "$0es",
-            "/(.+)z/i" => "$1zes",
-            "/(.+)/i" => "$1s"
+            "/(quiz)$/i"                  => "$1zes",
+            "/^(ox)$/i"                   => "$1en",
+            "/([m|l])ouse$/i"             => "$1ice",
+            "/(matr|vert|ind)(ix|ex)$/i"  => "$1ices",
+            "/(x|ch|ss|sh)$/i"            => "$1es",
+            "/([^aeiouy]|qu)y$/i"         => "$1ies",
+            "/(hive)$/i"                  => "$1s",
+            "/(?:([^f])fe|([lr])f)$/i"    => "$1$2ves",
+            "/(shea|lea|loa|thie)f$/i"    => "$1ves",
+            "/sis$/i"                     => "ses",
+            "/([ti])um$/i"                => "$1a",
+            "/([^aeiou])o$/i"             => "$1oes",
+            "/(buffal|tomat)o$/i"         => "$1oes",
+            "/(bu)s$/i"                   => "$1ses",
+            "/(alias|status)$/i"          => "$1es",
+            "/(octop|vir)us$/i"           => "$1i",
+            "/(ax|test)is$/i"             => "$1es",
+            "/s$/i"                       => "s",
+            "/$/i"                        => "s",
         ];
 
         foreach ($rules as $case => $rule) {
             preg_match($case, $text, $matches);
 
-            if (preg_match($case, $text) !== false) {
+            if (preg_match($case, $text)) {
                 return preg_replace($case, $rule, $text);
             }
         }
 
         return $text;
+    }
+
+    /**
+     * Handle irregular singular/pluralize words.
+     *
+     * @param string $text
+     * @param bool $matchPlural
+     * @return string|false
+     */
+    private function irregular($text, $matchPlural = false)
+    {
+        $words = [
+            'man'          => 'men',
+            'woman'        => 'women',
+            'child'        => 'children',
+            'person'       => 'people',
+            'people'       => 'people',
+            'foot'         => 'feet',
+            'tooth'        => 'teeth',
+            'goose'        => 'geese',
+            'mouse'        => 'mice',
+            'louse'        => 'lice',
+            'ox'           => 'oxen',
+            'die'          => 'dice',
+            'cactus'       => 'cacti',
+            'fungus'       => 'fungi',
+            'nucleus'      => 'nuclei',
+            'syllabus'     => 'syllabi',
+            'radius'       => 'radii',
+            'stimulus'     => 'stimuli',
+            'alumnus'      => 'alumni',
+            'analysis'     => 'analyses',
+            'basis'        => 'bases',
+            'crisis'       => 'crises',
+            'thesis'       => 'theses',
+            'diagnosis'    => 'diagnoses',
+            'parenthesis'  => 'parentheses',
+            'phenomenon'   => 'phenomena',
+            'criterion'    => 'criteria',
+            'datum'        => 'data',
+            'medium'       => 'media',
+            'bacterium'    => 'bacteria',
+            'curriculum'   => 'curricula',
+            'memorandum'   => 'memoranda',
+            'index'        => 'indices',
+            'matrix'       => 'matrices',
+            'vertex'       => 'vertices',
+            'appendix'     => 'appendices',
+            'axis'         => 'axes',
+            'quiz'         => 'quizzes',
+            'wife'         => 'wives',
+            'life'         => 'lives',
+            'knife'        => 'knives',
+            'leaf'         => 'leaves',
+            'loaf'         => 'loaves',
+            'wolf'         => 'wolves',
+            'half'         => 'halves',
+            'calf'         => 'calves',
+            'self'         => 'selves',
+            'shelf'        => 'shelves',
+            'thief'        => 'thieves',
+            'sheaf'        => 'sheaves',
+            'scarf'        => 'scarves',
+            'potato'       => 'potatoes',
+            'tomato'       => 'tomatoes',
+            'hero'         => 'heroes',
+            'echo'         => 'echoes',
+            'photo'        => 'photos',
+            'piano'        => 'pianos',
+            'radio'        => 'radios',
+            'video'        => 'videos',
+            'zoo'          => 'zoos',
+        ];
+
+        foreach ($words as $singular => $plural) {
+            if ($matchPlural && ($text == $plural)) {
+                return $singular;
+            } else {
+                if ($text == $singular) {
+                    return $plural;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Handle uncountable words.
+     *
+     * @param string $text
+     * @return bool
+     */
+    private function uncountable($text)
+    {
+        $words = [
+            'advice',
+            'air',
+            'anger',
+            'art',
+            'assistance',
+            'baggage',
+            'bread',
+            'butter',
+            'cash',
+            'chaos',
+            'clothing',
+            'coffee',
+            'commerce',
+            'courage',
+            'damage',
+            'data',
+            'dirt',
+            'education',
+            'electricity',
+            'equipment',
+            'evidence',
+            'feedback',
+            'food',
+            'furniture',
+            'garbage',
+            'gold',
+            'happiness',
+            'health',
+            'homework',
+            'honesty',
+            'housework',
+            'information',
+            'intelligence',
+            'knowledge',
+            'laughter',
+            'leisure',
+            'literature',
+            'luck',
+            'machinery',
+            'mail',
+            'money',
+            'music',
+            'news',
+            'patience',
+            'peace',
+            'permission',
+            'pollution',
+            'progress',
+            'research',
+            'rice',
+            'safety',
+            'salt',
+            'sand',
+            'scenery',
+            'software',
+            'traffic',
+            'transportation',
+            'travel',
+            'trust',
+            'violence',
+            'water',
+            'weather',
+            'wealth',
+            'work',
+            'species',
+            'deer',
+            'sheep',
+            'fish',
+        ];
+
+        return (bool) in_array($text, $words);
     }
 }

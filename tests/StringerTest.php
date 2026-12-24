@@ -169,10 +169,79 @@ class StringerTest extends TestCase
      */
     public function testSingularize()
     {
-        $this->assertEquals(
-            'order',
-            $this->stringer->singularize('orders')
-        );
+        foreach ([
+            'orders'     => 'order',
+            'buses'      => 'bus',
+            'glasses'    => 'glass',
+            'brushes'    => 'brush',
+            'watches'    => 'watch',
+            'boxes'      => 'box',
+            'quizzes'    => 'quiz',
+
+            'cities'     => 'city',
+            'boys'       => 'boy',
+            'keys'       => 'key',
+            'days'       => 'day',
+            'babies'     => 'baby',
+            'ladies'     => 'lady',
+
+            'knives'     => 'knife',
+            'wives'      => 'wife',
+            'leaves'     => 'leaf',
+            'wolves'     => 'wolf',
+            'lives'      => 'life',
+
+            'mice'       => 'mouse',
+            'lice'       => 'louse',
+            'children'   => 'child',
+            'people'     => 'person',
+            'men'        => 'man',
+            'women'      => 'woman',
+            'oxen'       => 'ox',
+
+            'analyses'   => 'analysis',
+            'bases'      => 'basis',
+            'crises'     => 'crisis',
+            'theses'     => 'thesis',
+
+            'data'       => 'data',
+            'media'      => 'medium',
+            'bacteria'   => 'bacterium',
+
+            'indices'    => 'index',
+            'matrices'   => 'matrix',
+            'vertices'   => 'vertex',
+            'appendices' => 'appendix',
+
+            'tomatoes'   => 'tomato',
+            'potatoes'   => 'potato',
+            'heroes'     => 'hero',
+
+            'photos'     => 'photo',
+            'pianos'     => 'piano',
+            'roofs'      => 'roof',
+
+            'deer'       => 'deer',
+            'sheep'      => 'sheep',
+            'fish'       => 'fish',
+            'series'     => 'series',
+            'species'    => 'species',
+
+            'geese'       => 'goose',
+            'teeth'       => 'tooth',
+            'feet'        => 'foot',
+            'cacti'       => 'cactus',
+            'fungi'       => 'fungus',
+            'phenomena'   => 'phenomenon',
+            'criteria'    => 'criterion',
+            'diagnoses'   => 'diagnosis',
+            'thieves'     => 'thief',
+            'shelves'     => 'shelf',
+            'halves'      => 'half',
+            'oxen'        => 'ox',
+        ] as $case => $valid) {
+            $this->assertEquals($valid, $this->stringer->singularize($case));
+        }
     }
 
     /**
@@ -183,13 +252,74 @@ class StringerTest extends TestCase
     public function testPluralize()
     {
         foreach ([
-            'order' => 'orders',
-            'bus' => 'buses',
-            'glass' => 'glasses',
-            'brush' => 'brushes',
-            'watch' => 'watches',
-            'box' => 'boxes',
-            'quiz' => 'quizzes',
+            'order'     => 'orders',
+            'bus'       => 'buses',
+            'glass'     => 'glasses',
+            'brush'     => 'brushes',
+            'watch'     => 'watches',
+            'box'       => 'boxes',
+            'quiz'      => 'quizzes',
+
+            'city'      => 'cities',
+            'boy'       => 'boys',
+            'key'       => 'keys',
+            'day'       => 'days',
+            'baby'      => 'babies',
+            'lady'      => 'ladies',
+
+            'knife'     => 'knives',
+            'wife'      => 'wives',
+            'leaf'      => 'leaves',
+            'wolf'      => 'wolves',
+            'life'      => 'lives',
+
+            'mouse'     => 'mice',
+            'louse'     => 'lice',
+            'child'     => 'children',
+            'person'    => 'people',
+            'man'       => 'men',
+            'woman'     => 'women',
+            'ox'        => 'oxen',
+
+            'analysis'  => 'analyses',
+            'basis'     => 'bases',
+            'crisis'    => 'crises',
+            'thesis'    => 'theses',
+
+            'datum'     => 'data',
+            'medium'    => 'media',
+            'bacterium' => 'bacteria',
+
+            'index'     => 'indices',
+            'matrix'    => 'matrices',
+            'vertex'    => 'vertices',
+            'appendix'  => 'appendices',
+
+            'tomato'    => 'tomatoes',
+            'potato'    => 'potatoes',
+            'hero'      => 'heroes',
+
+            'photo'     => 'photos',
+            'piano'     => 'pianos',
+            'roof'      => 'roofs',
+
+            'sheep'     => 'sheep',
+            'fish'      => 'fish',
+            'series'    => 'series',
+            'species'   => 'species',
+
+            'goose'       => 'geese',
+            'tooth'       => 'teeth',
+            'foot'        => 'feet',
+            'cactus'      => 'cacti',
+            'fungus'      => 'fungi',
+            'phenomenon'  => 'phenomena',
+            'criterion'   => 'criteria',
+            'diagnosis'   => 'diagnoses',
+            'thief'       => 'thieves',
+            'shelf'       => 'shelves',
+            'half'        => 'halves',
+            'ox'          => 'oxen',
         ] as $case => $valid) {
             $this->assertEquals($valid, $this->stringer->pluralize($case));
         }
