@@ -2,10 +2,12 @@
 
 namespace Stringer;
 
+use Stringer\Interfaces\StringerInterface;
+
 /**
  * Stringer Class.
  */
-class Stringer
+class Stringer implements StringerInterface
 {
     /**
      * Make text capital case.
