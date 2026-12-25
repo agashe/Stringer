@@ -30,7 +30,7 @@ class StringerTest extends TestCase
      *
      * @return void
      */
-    public function testCapitalize()
+    public function testCapitalize(): void
     {
         $this->assertEquals('ABC', $this->stringer->capitalize('abc'));
     }
@@ -40,7 +40,7 @@ class StringerTest extends TestCase
      *
      * @return void
      */
-    public function testLowerize()
+    public function testLowerize(): void
     {
         $this->assertEquals('abc', $this->stringer->lowerize('ABC'));
     }
@@ -50,7 +50,7 @@ class StringerTest extends TestCase
      *
      * @return void
      */
-    public function testTitleize()
+    public function testTitleize(): void
     {
         $this->assertEquals(
             'Orders List',
@@ -63,7 +63,7 @@ class StringerTest extends TestCase
      *
      * @return void
      */
-    public function testSnakeize()
+    public function testSnakeize(): void
     {
         $this->assertEquals(
             'orders_list',
@@ -76,7 +76,7 @@ class StringerTest extends TestCase
      *
      * @return void
      */
-    public function testKebabize()
+    public function testKebabize(): void
     {
         $this->assertEquals(
             'orders-list',
@@ -89,7 +89,7 @@ class StringerTest extends TestCase
      *
      * @return void
      */
-    public function testCamelize()
+    public function testCamelize(): void
     {
         $this->assertEquals(
             'ordersList',
@@ -102,7 +102,7 @@ class StringerTest extends TestCase
      *
      * @return void
      */
-    public function testPascalize()
+    public function testPascalize(): void
     {
         $this->assertEquals(
             'OrdersList',
@@ -115,7 +115,7 @@ class StringerTest extends TestCase
      *
      * @return void
      */
-    public function testUnpascalize()
+    public function testUnpascalize(): void
     {
         $this->assertEquals(
             'orders_list',
@@ -128,7 +128,7 @@ class StringerTest extends TestCase
      *
      * @return void
      */
-    public function testClassilize()
+    public function testClassilize(): void
     {
         $this->assertEquals(
             'OrdersList',
@@ -141,7 +141,7 @@ class StringerTest extends TestCase
      *
      * @return void
      */
-    public function testUrlize()
+    public function testUrlize(): void
     {
         $this->assertEquals(
             'orders-list',
@@ -154,7 +154,7 @@ class StringerTest extends TestCase
      *
      * @return void
      */
-    public function testTableize()
+    public function testTableize(): void
     {
         $this->assertEquals(
             'product_suppliers',
@@ -167,7 +167,7 @@ class StringerTest extends TestCase
      *
      * @return void
      */
-    public function testSingularize()
+    public function testSingularize(): void
     {
         foreach ([
             'orders'     => 'order',
@@ -249,7 +249,7 @@ class StringerTest extends TestCase
      *
      * @return void
      */
-    public function testPluralize()
+    public function testPluralize(): void
     {
         foreach ([
             'order'     => 'orders',
