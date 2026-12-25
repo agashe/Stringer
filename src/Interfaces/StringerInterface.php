@@ -11,10 +11,9 @@ interface StringerInterface
      * Make text capital case.
      *
      * @param string $text
-     * @param string $separators
      * @return string
      */
-    public function capitalize($text, $separators = " \t\r\n\f\v_-");
+    public function capitalize(string $text): string;
 
     /**
      * Make text lower case.
@@ -22,87 +21,78 @@ interface StringerInterface
      * @param string $text
      * @return string
      */
-    public function lowerize($text);
+    public function lowerize(string $text): string;
 
     /**
      * Make text title case.
      *
      * @param string $text
-     * @param string $separators
      * @return string
      */
-    public function titleize($text, $separators = " \t\r\n\f\v_-");
+    public function titleize(string $text): string;
 
     /**
      * Make text snake case.
      *
      * @param string $text
-     * @param string $separators
      * @return string
      */
-    public function snakeize($text, $separators = " \t\r\n\f\v_-");
+    public function snakeize(string $text): string;
 
     /**
      * Make text kebab case.
      *
      * @param string $text
-     * @param string $separators
      * @return string
      */
-    public function kebabize($text, $separators = " \t\r\n\f\v_-");
+    public function kebabize(string $text): string;
 
     /**
      * Make text camel case.
      *
      * @param string $text
-     * @param string $separators
      * @return string
      */
-    public function camelize($text, $separators = " \t\r\n\f\v_-");
+    public function camelize(string $text): string;
 
     /**
      * Make text pascal case.
      *
      * @param string $text
-     * @param string $separators
      * @return string
      */
-    public function pascalize($text, $separators = " \t\r\n\f\v_-");
+    public function pascalize(string $text): string;
 
     /**
      * Make text in a non-pascal case.
      *
      * @param string $text
-     * @param string $separators
      * @return string
      */
-    public function unpascalize($text, $separators = " \t\r\n\f\v_-");
+    public function unpascalize(string $text): string;
 
     /**
      * Make text as class name.
      *
      * @param string $text
-     * @param string $separators
      * @return string
      */
-    public function classilize($text, $separators = " \t\r\n\f\v_-");
+    public function classilize(string $text): string;
 
     /**
      * Make text URL friendly.
      *
-     * @param string $text
      * @return string
      */
-    public function urlize($text, $separators = " \t\r\n\f\v_-");
+    public function urlize(string $text): string;
 
     /**
      * Make text as SQL table name.
      *
      * @param string $text
-     * @param string $separators
      * @return string
      */
-    public function tableize($text, $separators = " \t\r\n\f\v_-");
+    public function tableize(string $text): string;
 
     /**
      * Make text singular.
@@ -110,7 +100,7 @@ interface StringerInterface
      * @param string $text
      * @return string
      */
-    public function singularize($text);
+    public function singularize(string $text): string;
 
     /**
      * Make text plural.
@@ -118,5 +108,5 @@ interface StringerInterface
      * @param string $text
      * @return string
      */
-    public function pluralize($text);
+    public function pluralize(string $text): string;
 }

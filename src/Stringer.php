@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Stringer;
 
 use Stringer\Interfaces\StringerInterface;
@@ -9,14 +11,15 @@ use Stringer\Interfaces\StringerInterface;
  */
 class Stringer implements StringerInterface
 {
+    protected string $separators = " \t\r\n\f\v_-";
+
     /**
      * Make text capital case.
      *
      * @param string $text
-     * @param string $separators
      * @return string
      */
-    public function capitalize($text, $separators = " \t\r\n\f\v_-")
+    public function capitalize(string $text): string
     {
         return strtoupper($text);
     }
@@ -27,7 +30,7 @@ class Stringer implements StringerInterface
      * @param string $text
      * @return string
      */
-    public function lowerize($text)
+    public function lowerize(string $text): string
     {
         return strtolower($text);
     }
@@ -36,52 +39,52 @@ class Stringer implements StringerInterface
      * Make text title case.
      *
      * @param string $text
-     * @param string $separators
      * @return string
      */
-    public function titleize($text, $separators = " \t\r\n\f\v_-")
+    public function titleize(string $text): string
     {
-        return ucwords($text, $separators);
+        return ucwords($text, $this->separators);
     }
 
     /**
      * Make text snake case.
      *
      * @param string $text
-     * @param string $separators
      * @return string
      */
-    public function snakeize($text, $separators = " \t\r\n\f\v_-")
+    public function snakeize(string $text): string
     {
-        return str_replace(str_split($separators), '_', strtolower($text));
+        return str_replace(
+            str_split($this->separators), '_', strtolower($text)
+        );
     }
 
     /**
      * Make text kebab case.
      *
      * @param string $text
-     * @param string $separators
      * @return string
      */
-    public function kebabize($text, $separators = " \t\r\n\f\v_-")
+    public function kebabize(string $text): string
     {
-        return str_replace(str_split($separators), '-', strtolower($text));
+        return str_replace(
+            str_split($this->separators), '-', strtolower($text)
+        );
     }
 
     /**
      * Make text camel case.
      *
      * @param string $text
-     * @param string $separators
      * @return string
      */
-    public function camelize($text, $separators = " \t\r\n\f\v_-")
+    public function camelize(string $text): string
     {
         return lcfirst(
             str_replace(
-                str_split($separators),
+                str_split($this->separators),
                 '',
-                ucwords($text, $separators)
+                ucwords($text, $this->separators)
             )
         );
     }
@@ -90,15 +93,14 @@ class Stringer implements StringerInterface
      * Make text pascal case.
      *
      * @param string $text
-     * @param string $separators
      * @return string
      */
-    public function pascalize($text, $separators = " \t\r\n\f\v_-")
+    public function pascalize(string $text): string
     {
         return str_replace(
-            str_split($separators),
+            str_split($this->separators),
             '',
-            ucwords($text, $separators)
+            ucwords($text, $this->separators)
         );
     }
 
@@ -106,14 +108,13 @@ class Stringer implements StringerInterface
      * Make text in a non-pascal case.
      *
      * @param string $text
-     * @param string $separators
      * @return string
      */
-    public function unpascalize($text, $separators = " \t\r\n\f\v_-")
+    public function unpascalize(string $text): string
     {
         $_text = '';
 
-        foreach (str_split(str_replace(str_split($separators), '', $text))
+        foreach (str_split(str_replace(str_split($this->separators), '', $text))
             as $letter
         ) {
             if (ctype_upper($letter)) {
@@ -130,12 +131,11 @@ class Stringer implements StringerInterface
      * Make text as class name.
      *
      * @param string $text
-     * @param string $separators
      * @return string
      */
-    public function classilize($text, $separators = " \t\r\n\f\v_-")
+    public function classilize(string $text): string
     {
-        return $this->pascalize($text, $separators);
+        return $this->pascalize($text, $this->separators);
     }
 
     /**
@@ -144,32 +144,32 @@ class Stringer implements StringerInterface
      * @param string $text
      * @return string
      */
-    public function urlize($text, $separators = " \t\r\n\f\v_-")
+    public function urlize(string $text): string
     {
-        return $this->kebabize($text, $separators);
+        return $this->kebabize($text, $this->separators);
     }
 
     /**
      * Make text as SQL table name.
      *
      * @param string $text
-     * @param string $separators
      * @return string
      */
-    public function tableize($text, $separators = " \t\r\n\f\v_-")
+    public function tableize(string $text): string
     {
         // unpascalize
-        $text = $this->unpascalize($text, $separators);
+        $text = $this->unpascalize($text, $this->separators);
 
         // get last word if they are separate
-        $parts = explode('_', str_replace(str_split($separators), '_', $text));
+        $parts = explode('_',
+            str_replace(str_split($this->separators), '_', $text));
 
         // pluralize that last word
         $plural = $this->pluralize($parts[count($parts) - 1]);
         $text = str_replace($parts[count($parts) - 1], $plural, $text);
 
         // snakize everything!
-        return $this->snakeize($text, $separators);
+        return $this->snakeize($text, $this->separators);
     }
 
     /**
@@ -178,7 +178,7 @@ class Stringer implements StringerInterface
      * @param string $text
      * @return string
      */
-    public function singularize($text)
+    public function singularize(string $text): string
     {
         return $this->matcher($text, true, [
             "/(quiz)zes$/i"               => "$1",
@@ -213,7 +213,7 @@ class Stringer implements StringerInterface
      * @param string $text
      * @return string
      */
-    public function pluralize($text)
+    public function pluralize(string $text): string
     {
         return $this->matcher($text, false, [
             "/(quiz)$/i"                  => "$1zes",
@@ -242,11 +242,11 @@ class Stringer implements StringerInterface
      * Handle irregular singular/pluralize words.
      *
      * @param string $text
-     * @param bool $matchPlural
+     * @param bool $plural
      * @return string|false
      */
-    private function irregular($text, $matchPlural = false)
-    {
+    protected function irregular(string $text, bool $plural = false)
+    : string|false {
         $words = [
             'man'          => 'men',
             'woman'        => 'women',
@@ -310,7 +310,7 @@ class Stringer implements StringerInterface
             'zoo'          => 'zoos',
         ];
 
-        return $matchPlural ?
+        return $plural ?
             // find singular for a plural word
             array_search($text, $words, true) :
 
@@ -324,7 +324,7 @@ class Stringer implements StringerInterface
      * @param string $text
      * @return bool
      */
-    private function uncountable($text)
+    protected function uncountable(string $text): bool
     {
         return in_array($text, [
             'advice',
@@ -406,7 +406,7 @@ class Stringer implements StringerInterface
      * @param array $rules
      * @return string
      */
-    private function matcher($text, $plural, $rules)
+    protected function matcher(string $text, bool $plural, array $rules): string
     {
         // check that the word is not uncountable
         if ($this->uncountable($text)) {
