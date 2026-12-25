@@ -180,17 +180,7 @@ class Stringer implements StringerInterface
      */
     public function singularize($text)
     {
-        if ($this->uncountable($text)) {
-            return $text;
-        }
-
-        $irregular = $this->irregular($text, true);
-
-        if ($irregular !== false) {
-            return $irregular;
-        }
-
-        $rules = [
+        return $this->matcher($text, true, [
             "/(quiz)zes$/i"               => "$1",
             "/(matr)ices$/i"              => "$1ix",
             "/(vert|ind)ices$/i"          => "$1ex",
@@ -214,17 +204,7 @@ class Stringer implements StringerInterface
             "/([ti])a$/i"                 => "$1um",
             "/(n)ews$/i"                  => "$1ews",
             "/s$/i"                       => "",
-        ];
-
-        foreach ($rules as $case => $rule) {
-            preg_match($case, $text, $matches);
-
-            if (preg_match($case, $text)) {
-                return preg_replace($case, $rule, $text);
-            }
-        }
-
-        return $text;
+        ]);
     }
 
     /**
@@ -235,17 +215,7 @@ class Stringer implements StringerInterface
      */
     public function pluralize($text)
     {
-        if ($this->uncountable($text)) {
-            return $text;
-        }
-
-        $irregular = $this->irregular($text);
-
-        if ($irregular !== false) {
-            return $irregular;
-        }
-
-        $rules = [
+        return $this->matcher($text, false, [
             "/(quiz)$/i"                  => "$1zes",
             "/^(ox)$/i"                   => "$1en",
             "/([m|l])ouse$/i"             => "$1ice",
@@ -265,17 +235,7 @@ class Stringer implements StringerInterface
             "/(ax|test)is$/i"             => "$1es",
             "/s$/i"                       => "s",
             "/$/i"                        => "s",
-        ];
-
-        foreach ($rules as $case => $rule) {
-            preg_match($case, $text, $matches);
-
-            if (preg_match($case, $text)) {
-                return preg_replace($case, $rule, $text);
-            }
-        }
-
-        return $text;
+        ]);
     }
 
     /**
@@ -350,17 +310,12 @@ class Stringer implements StringerInterface
             'zoo'          => 'zoos',
         ];
 
-        foreach ($words as $singular => $plural) {
-            if ($matchPlural && ($text == $plural)) {
-                return $singular;
-            } else {
-                if ($text == $singular) {
-                    return $plural;
-                }
-            }
-        }
+        return $matchPlural ?
+            // find singular for a plural word
+            array_search($text, $words, true) :
 
-        return false;
+            // find plural for a singular word
+            (isset($words[$text]) ? $words[$text] : false);
     }
 
     /**
@@ -371,7 +326,7 @@ class Stringer implements StringerInterface
      */
     private function uncountable($text)
     {
-        $words = [
+        return in_array($text, [
             'advice',
             'air',
             'anger',
@@ -440,8 +395,40 @@ class Stringer implements StringerInterface
             'deer',
             'sheep',
             'fish',
-        ];
+        ]);
+    }
 
-        return (bool) in_array($text, $words);
+    /**
+     * Match singular/plural forms using specific (regex) rules.
+     *
+     * @param string $text
+     * @param bool $plural
+     * @param array $rules
+     * @return string
+     */
+    private function matcher($text, $plural, $rules)
+    {
+        // check that the word is not uncountable
+        if ($this->uncountable($text)) {
+            return $text;
+        }
+
+        // check that the word is not part of the irregular group
+        $irregular = $this->irregular($text, $plural);
+
+        if ($irregular !== false) {
+            return $irregular;
+        }
+
+        // apply the rules
+        foreach ($rules as $case => $rule) {
+            preg_match($case, $text, $matches);
+
+            if (preg_match($case, $text)) {
+                return preg_replace($case, $rule, $text);
+            }
+        }
+
+        return $text;
     }
 }
